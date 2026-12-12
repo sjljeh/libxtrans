@@ -1,0 +1,12 @@
+@PACKAGE_INIT@
+
+set_and_check(XTRANS_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@")
+
+include("${CMAKE_CURRENT_LIST_DIR}/xtransTargets.cmake")
+
+if(TARGET xtrans::xtrans)
+    set_target_properties(xtrans::xtrans PROPERTIES
+        XTRANS_INCLUDE_DIR "${XTRANS_INCLUDE_DIR}")
+endif()
+
+check_required_components(xtrans)
